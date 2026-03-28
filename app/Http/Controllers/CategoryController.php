@@ -17,13 +17,11 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated_request = $request->validate([
-            'cat_name' => 'required|string|unique',
-            'status' => 'required|in : active , non-active'
+            'cat_name' => 'required|string|max:20|unique:categories,cat_name',
         ]);
      
         Category::create([
-            'cat_name' => $validated_request->cat_name , 
-            'status' => $validated_request->status 
+            'cat_name' => $validated_request['cat_name'] , 
         ]);
 
          return response()->json(['message' => 'CATEGORY CREATED SUCCESSFULLY']);  
@@ -34,18 +32,18 @@ class CategoryController extends Controller
         return response()->json(['category' => $category]);  
     }
    //UPDATE CATEGORY
-    public function update(Request $request, Category $category)
-    {
-        $validated_request = $request->validate([
-            'cat_name' => ['sometimes','string',Rule::unique('categories')->ignore($categoryId)],
-            'status' => 'sometimes|in:active,non-active'
-        ]);
+    // public function update(Request $request, Category $category)
+    // {
+    //     $validated_request = $request->validate([
+    //         'cat_name' => ['sometimes','string',Rule::unique('categories')->ignore($categoryId)],
+    //         'status' => 'sometimes|in:active,non-active'
+    //     ]);
           
-        $category->update($validated_request);
+    //     $category->update($validated_request);
 
-       return response()->json(['message' => 'CATEGORY UPDATED SUCCESSFULLY']); 
+    //    return response()->json(['message' => 'CATEGORY UPDATED SUCCESSFULLY']); 
 
-    }
+    // }
 //DELETE THE CATGORY
     public function destroy(Category $category)
     {

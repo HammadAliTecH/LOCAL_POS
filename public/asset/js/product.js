@@ -1,4 +1,4 @@
-Document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function() {
 
     //MODEL CONFIG
     var add_prod_modal = new bootstrap.Modal(document.getElementById('add_prod_model'));

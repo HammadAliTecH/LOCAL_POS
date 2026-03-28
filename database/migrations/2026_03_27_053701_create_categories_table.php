@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('cat_name' , 20)->unique();
-            $table->enum('status',['active' , 'non-active']);
+            $table->enum('status',['active' , 'non-active'])->default('active');
             $table->softDeletes();
             $table->timestamps();
         });

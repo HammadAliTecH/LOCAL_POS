@@ -1,14 +1,15 @@
 <!-- ADD CATEGORY Modal -->
-<x-model-component id='add_category' title='Add Category' >
+<x-model-component id='add_cat_model' title='Add Category' >
 <label for="" class="mt-2" >NAME</label>
-
-<input type="text" class="form-control"  name="cat_name" id="">
+<form id='add_cat_form' >
+<input type="text" class="form-control"  name="cat_name" id="cat_name">
 <x-alert-component id='cat_name_add_feedback' ></x-alert-component>
-
+</form>
 <x-slot name='footer'>
-<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-<button type="button" class="btn btn-primary">Save</button>
+<button  class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+<button type="submit" class="btn btn-primary">Save</button>
 </x-slot>
+
 </x-model-component>
 <!-- --------------- -->
 <!-- DELETE CATEGORY Modal -->
